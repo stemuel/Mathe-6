@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Mathematik 6 – Lernkurse</title>
+<style>
+:root{--bg:#f3f6fb;--card:#fff;--ink:#1d2a3a;--muted:#5d6b7e;--line:#d6deea;--pri:#2f6fde;--ok:#1f9d55}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:18px;line-height:1.45}
+.wrap{max-width:1100px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 20px 40px}
+header.top{background:linear-gradient(135deg,#2f6fde,#7048e8);color:#fff;border-radius:22px;padding:28px 28px 24px;margin-bottom:26px;position:relative;overflow:hidden}
+header.top h1{margin:0 0 6px;font-size:2.1rem;letter-spacing:-.01em}
+header.top p{margin:0;opacity:.92;font-size:1.05rem;max-width:40em}
+header.top .deco{position:absolute;right:18px;top:10px;font-size:5.5rem;font-weight:800;opacity:.14;line-height:1;pointer-events:none}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin:-8px 0 22px;color:var(--muted);font-size:.9rem}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+section.lb{background:var(--card);border:1px solid var(--line);border-radius:20px;margin-bottom:20px;overflow:hidden}
+.lbhead{display:flex;align-items:center;gap:16px;padding:18px 22px;border-left:8px solid var(--c)}
+.lbnum{flex:0 0 auto;width:52px;height:52px;border-radius:14px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.35rem}
+.lbtitle{flex:1;min-width:0}
+.lbtitle h2{margin:0;font-size:1.3rem}
+.lbtitle small{color:var(--muted);font-size:.88rem}
+.badge{flex:0 0 auto;font-size:.82rem;font-weight:600;border-radius:999px;padding:5px 12px;background:#eef2f8;color:var(--muted)}
+.badge.on{background:#e2f6e9;color:var(--ok)}
+.topics{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 16px 30px}
+.topics span{font-size:.85rem;background:#f3f6fb;border:1px solid var(--line);border-radius:999px;padding:4px 11px;color:#3b4a5e}
+.courses{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;padding:4px 22px 22px 30px}
+a.course{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:#fff;border:2px solid var(--line);border-radius:18px;padding:18px;min-height:190px;transition:transform .12s,border-color .12s,box-shadow .12s}
+a.course:active{transform:scale(.98)}
+@media (hover:hover){a.course:hover{border-color:var(--c);box-shadow:0 6px 18px rgba(30,50,90,.10)}}
+.chead{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.icon{flex:0 0 auto;width:50px;height:50px;border-radius:14px;background:#eef2f8;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.25rem}
+.chead h3{margin:0;font-size:1.12rem;line-height:1.25}
+.chead .nr{display:block;font-size:.78rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.course p{margin:0 0 12px;color:var(--muted);font-size:.93rem;flex:1}
+.prog{height:9px;background:#eef2f8;border-radius:99px;overflow:hidden;margin-bottom:8px}
+.prog i{display:block;height:100%;width:0;background:var(--ok);border-radius:99px}
+.cfoot{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:.86rem;color:var(--muted)}
+.go{background:var(--c);color:#fff;font-weight:700;border-radius:12px;padding:10px 18px;font-size:1rem;white-space:nowrap}
+.stars{color:#e09b00;font-weight:700}
+.soon{padding:0 22px 20px 30px;color:var(--muted);font-size:.92rem;font-style:italic}
+footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:28px}
+@media (max-width:640px){html,body{font-size:17px}header.top{padding:22px}header.top h1{font-size:1.7rem}.courses,.topics,.soon{padding-left:22px}.lbhead{padding:16px}.badge{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="deco">¾</div>
+    <h1>Mathematik 6</h1>
+    <p>Hier findest du alle Lernkurse für die 6. Klasse. Sie sind nach den Themen des Lehrplans geordnet. Tippe auf einen Kurs, um loszulegen. Deinen Fortschritt merkt sich dein iPad.</p>
+  </header>
+  <div class="legend">
+    <span><i class="dot" style="background:var(--ok)"></i>grüner Balken = schon bearbeitete Seiten</span>
+    <span><span class="stars">★</span> = Sterne aus dem Training</span>
+  </div>
+  <main id="list"></main>
+  <footer>Mathematik 6. Klasse · Realschule Bayern · Lehrplan<i>PLUS</i></footer>
+</div>
+<script>
+// Alle Kurse liegen unter stemuel.github.io, darum kann die Startseite den Fortschritt (localStorage) mitlesen.
+const LB=[
+ {nr:1,title:'Rationale Zahlen',color:'#2f6fde',
+  topics:['Brüche deuten','Erweitern und Kürzen','Dezimalzahlen und Prozent','Zahlengerade','Rechnen mit Brüchen'],
+  courses:[
+   {title:'Brüche dividieren',icon:'a:b',url:'https://stemuel.github.io/Brueche-dividieren/',key:'bruchdiv_v1',pages:18,
+    text:'Wie oft passt ein Bruch hinein? Kehrbruch und Regel, Schritt für Schritt, Training mit Sternen.'},
+   {title:'Verbindung der Grundrechenarten',icon:'( )',url:'https://stemuel.github.io/Brueche-Grundrechenarten/',key:'bruchverb_v1',pages:24,
+    text:'Klammer vor Punkt vor Strich, Rechenwege mit Brüchen, Rechengesetze und geschickt rechnen.'},
+   {title:'Brüche – alles im Überblick',icon:'+−·:',url:'https://stemuel.github.io/Brueche-Wiederholung/',key:'bruchwdh_v1',pages:22,
+    text:'Die vier Rechenarten im Vergleich, gemischte Zahlen, negative Brüche, Fachbegriffe und Doppelbrüche.'},
+   {title:'Sachaufgaben mit Brüchen',icon:'?',url:'https://stemuel.github.io/Sachaufgaben-mit-Bruechen/',key:'bruchsach_v1',pages:20,
+    text:'Textaufgaben in kleinen Schritten lösen: Anteil vom Anteil, Aufteilen, Verbrauch, Flächen.'}
+  ]},
+ {nr:2,title:'Achsenspiegelung und Symmetrie',color:'#0b7285',
+  topics:['Punkte und Figuren spiegeln','Konstruieren mit Zirkel und Lineal','Symmetrieachsen','Besondere Drei- und Vierecke'],courses:[]},
+ {nr:3,title:'Flächeninhalt ebener Figuren',color:'#2b8a3e',
+  topics:['Dreieck und Parallelogramm','Trapez, Drachen und Raute','Vielecke zerlegen','Oberfläche von Quader und Würfel'],courses:[]},
+ {nr:4,title:'Raumgeometrie',color:'#e8590c',
+  topics:['Raumeinheiten umrechnen','Volumen von Quader und Würfel','Zusammengesetzte Körper'],courses:[]},
+ {nr:5,title:'Terme und Gleichungen',color:'#7048e8',
+  topics:['Terme mit Variablen','Termwerte berechnen','Gleichungen lösen','Sachaufgaben'],courses:[]},
+ {nr:6,title:'Direkte Proportionalität',color:'#d6336c',
+  topics:['Zuordnungen','Dreisatz','Prozentrechnung'],courses:[]}
+];
+function progress(c){
+  try{const P=JSON.parse(localStorage.getItem(c.key)||'null');if(!P)return null;
+    const done=Object.values(P.done||{}).filter(Boolean).length;
+    const stars=Object.values(P.stars||{}).reduce((s,v)=>s+(+v||0),0);
+    return {done:Math.min(done,c.pages),stars};}catch(e){return null}
+}
+function esc(s){return s.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+let n=0;
+document.getElementById('list').innerHTML=LB.map(lb=>{
+  const has=lb.courses.length;
+  return `<section class="lb" style="--c:${lb.color}">
+    <div class="lbhead"><div class="lbnum">${lb.nr}</div>
+      <div class="lbtitle"><h2>${esc(lb.title)}</h2><small>Lernbereich ${lb.nr}</small></div>
+      <span class="badge ${has?'on':''}">${has?(has===1?'1 Kurs':has+' Kurse'):'Kurse folgen'}</span></div>
+    <div class="topics">${lb.topics.map(t=>`<span>${esc(t)}</span>`).join('')}</div>
+    ${has?`<div class="courses">${lb.courses.map(c=>{n++;const p=progress(c);
+      const pct=p?Math.round(100*p.done/c.pages):0;
+      const info=p?`${p.done} von ${c.pages} Seiten${p.stars?` · <span class="stars">★ ${p.stars}</span>`:''}`:'noch nicht begonnen';
+      return `<a class="course" href="${c.url}">
+        <div class="chead"><div class="icon">${esc(c.icon)}</div><h3><span class="nr">Kurs ${n}</span>${esc(c.title)}</h3></div>
+        <p>${esc(c.text)}</p>
+        <div class="prog"><i style="width:${pct}%"></i></div>
+        <div class="cfoot"><span>${info}</span><span class="go">${p&&p.done?'Weiter':'Starten'}</span></div></a>`}).join('')}</div>`
+    :`<div class="soon">Zu diesem Thema gibt es noch keinen Lernkurs.</div>`}
+  </section>`}).join('');
+// Beim Zurückkehren (Zurück-Taste) Fortschritt neu anzeigen
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+</script>
+</body>
+</html>
