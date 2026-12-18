@@ -11,5 +11,6 @@ Startseite für die interaktiven Lernkurse der 6. Klasse (Realschule Bayern, Leh
 | 1 Rationale Zahlen | Verbindung der Grundrechenarten | https://stemuel.github.io/Brueche-Grundrechenarten/ |
 | 1 Rationale Zahlen | Brüche – alles im Überblick | https://stemuel.github.io/Brueche-Wiederholung/ |
 | 1 Rationale Zahlen | Sachaufgaben mit Brüchen | https://stemuel.github.io/Sachaufgaben-mit-Bruechen/ |
+| 2 Achsenspiegelung und Symmetrie | Achsenspiegelung mit GeoGebra | https://stemuel.github.io/Achsenspiegelung/ |
 
 Optimiert für iPads. Weil alle Kurse unter stemuel.github.io liegen, zeigt die Startseite den Fortschritt (Seiten und Sterne) an, den ein Schüler auf seinem Gerät schon erreicht hat. Neue Kurse werden in der Liste `LB` in `index.html` ergänzt.
