@@ -4,6 +4,9 @@ Startseite für die interaktiven Lernkurse der 6. Klasse (Realschule Bayern, Leh
 
 | Lernbereich | Kurs | Link |
 |---|---|---|
+| 1 Rationale Zahlen | Brüche addieren und subtrahieren | https://stemuel.github.io/Brueche-addieren-subtrahieren/ |
+| 1 Rationale Zahlen | Gemischte Zahlen addieren und subtrahieren | https://stemuel.github.io/Gemischte-Zahlen/ |
+| 1 Rationale Zahlen | Brüche multiplizieren | https://stemuel.github.io/Brueche-multiplizieren/ |
 | 1 Rationale Zahlen | Brüche dividieren | https://stemuel.github.io/Brueche-dividieren/ |
 | 1 Rationale Zahlen | Verbindung der Grundrechenarten | https://stemuel.github.io/Brueche-Grundrechenarten/ |
 | 1 Rationale Zahlen | Brüche – alles im Überblick | https://stemuel.github.io/Brueche-Wiederholung/ |
